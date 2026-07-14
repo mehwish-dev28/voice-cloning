@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Support | HGV Labs</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="icon" href="favicon.png" type="image/x-icon">
+
+<style>
+/* ===== PAGE BACKGROUND ===== */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+    url("bg.png"); /* 🔴 your background image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== GLASS CARD ===== */
+.support-card {
+  max-width: 520px;
+  width: 92%;
+  background: rgba(20,20,30,0.6);
+  backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  text-align: center;
+}
+
+/* ===== TEXT ===== */
+.support-card h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.support-card p {
+  font-size: 15px;
+  color: #cfcfcf;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ===== WHATSAPP BUTTON ===== */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #25D366, #1ebe5d);
+  color: #000;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-btn i {
+  font-size: 22px;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(37,211,102,0.45);
+}
+
+/* ===== INFO BOX ===== */
+.info-box {
+  margin-top: 24px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 18px;
+  font-size: 14px;
+  color: #bdbdbd;
+}
+
+/* ===== FOOT NOTE ===== */
+.footer-text {
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9a9a9a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .support-card {
+    padding: 28px 22px;
+  }
+  .support-card h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="support-card">
+
+  <h1>Contact Support</h1>
+
+  <p>
+    Need to change your plan, upgrade credits, or have a billing question?
+    Our team is available on WhatsApp and responds quickly.
+  </p>
+
+  <!-- WhatsApp Link -->
+  <a class="whatsapp-btn"
+     href="https://wa.me/923136377192?text=Hello%20HGV%20Labs%2C%20I%20want%20to%20change%20my%20plan."
+     target="_blank">
+    <i class="bi bi-whatsapp"></i>
+    Chat on WhatsApp
+  </a>
+
+  <div class="info-box">
+    📌 You can request:
+    <br>• Plan upgrades or downgrades  
+    <br>• Billing & payment support  
+    <br>• Account & usage queries
+  </div>
+
+  <div class="footer-text">
+    HGV LABS · SUPPORT · PLAN MANAGEMENT
+  </div>
+
+</div>
+
+</body>
+</html>

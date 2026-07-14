@@ -1,0 +1,164 @@
+body {
+  background: radial-gradient(circle at top, #0b0b0f, #000);
+  font-family: Inter, sans-serif;
+  color: #fff;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header button {
+  background: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 20px;
+}
+
+.voice-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.voice-card h3 {
+  margin-bottom: 10px;
+}
+
+.voice-card audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  background: #111;
+  padding: 25px;
+  border-radius: 18px;
+  width: 320px;
+}
+
+.modal-box input,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+/* =========================
+   VOICE LIBRARY RESPONSIVE
+========================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .page {
+    margin: 30px 20px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .page {
+    margin: 20px 14px;
+  }
+
+  /* Header stacks */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .header button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .voice-card {
+    padding: 16px;
+  }
+
+  .voice-card h3 {
+    font-size: 16px;
+  }
+
+  .voice-card audio {
+    margin-top: 8px;
+  }
+
+  /* Modal full width */
+  .modal-box {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 16px;
+  }
+
+  .modal-box input,
+  .modal-box select {
+    padding: 14px;
+  }
+}
+.voice-card {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.voice-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.08);
+}
+.modal {
+  padding: 20px;
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .modal-box {
+    padding: 20px;
+  }
+}

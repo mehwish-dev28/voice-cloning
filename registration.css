@@ -1,0 +1,184 @@
+body{
+    min-height:100vh;
+    margin:0;
+    background:
+        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+        url("bg.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Segoe UI",sans-serif;
+    color:#fff;
+}
+
+/* Card */
+.auth-box{
+    width:100%;
+    max-width:460px;
+}
+.glass-panel{
+    background:rgba(20,20,20,.55);
+    backdrop-filter:blur(18px);
+    border-radius:18px;
+    padding:32px;
+    box-shadow:0 0 60px rgba(0,0,0,.85);
+}
+
+/* Inputs */
+.form-control{
+    background:rgba(18,18,18,.9);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff;
+}
+.form-control:focus{
+    background:rgba(18,18,18,1);
+    border-color:#777;
+    box-shadow:none;
+    color:#fff;
+}
+::placeholder{color:#aaa}
+
+/* Buttons */
+.btn-main{
+    background:#fff;
+    color:#000;
+    font-weight:600;
+}
+.btn-main:hover{background:#eaeaea}
+
+/* Toggle */
+.eye-toggle{
+    position:absolute;
+    top:50%;
+    right:14px;
+    transform:translateY(-50%);
+    cursor:pointer;
+    opacity:.7;
+}
+.eye-toggle:hover{opacity:1}
+
+/* Links */
+.switch-link{
+    color:#ccc;
+    cursor:pointer;
+}
+.switch-link:hover{color:#fff}
+
+/* Strength */
+.strength{
+    height:6px;
+    background:#333;
+    border-radius:4px;
+    overflow:hidden;
+}
+.strength span{
+    height:100%;
+    width:0%;
+    display:block;
+    transition:.3s;
+}
+
+/* Success Screen */
+.success-screen{
+    text-align:center;
+    animation:fadeScale .6s ease;
+}
+.success-icon{
+    font-size:64px;
+    color:#00ff99;
+}
+@keyframes fadeScale{
+    from{opacity:0;transform:scale(.9)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.hidden{display:none}
+
+/* =========================
+   REGISTRATION RESPONSIVE
+========================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+    .auth-box {
+        max-width: 420px;
+    }
+
+    .glass-panel {
+        padding: 28px;
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+    body {
+        padding: 14px;
+    }
+
+    .auth-box {
+        max-width: 100%;
+    }
+
+    .glass-panel {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    h3 {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    #titleText {
+        font-size: 14px;
+    }
+
+    .form-control {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+
+    .btn-main {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .switch-link {
+        display: inline-block;
+        margin-top: 6px;
+    }
+
+    .eye-toggle {
+        right: 10px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+    .glass-panel {
+        padding: 20px 16px;
+    }
+
+    .success-icon {
+        font-size: 52px;
+    }
+
+    .success-screen h4 {
+        font-size: 18px;
+    }
+
+    .success-screen p {
+        font-size: 14px;
+    }
+}
+@media (max-width: 576px) {
+    .strength {
+        height: 5px;
+    }
+}

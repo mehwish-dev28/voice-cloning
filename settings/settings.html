@@ -1,0 +1,105 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+  header("Location: ../login.php");
+  exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Account Security</title>
+<link rel="stylesheet" href="settings.css">
+ <link rel="icon" href="favicon.png" type="image/x-icon">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <h1 class="page-title">Account Security</h1>
+  <!-- TOP SUMMARY CARDS -->
+  <div class="top-cards">
+
+    <div class="card blue">
+      <h2>Account</h2>
+      <p class="account-name" id="userName">Loading...</p>
+      <small class="account-email" id="userEmail"></small>
+      <div class="account-plan">
+        <span id="userPlan"></span>
+        <small id="planExpiry"></small>
+      </div>
+    </div>
+
+    
+
+    <div class="card green">
+      <h2>Status</h2>
+      <p class="status-ok">Protected</p>
+    </div>
+
+  </div>
+
+  <!-- ACTIVE SESSIONS LIST -->
+  <!-- <div class="section">
+    <h2>Active Sessions</h2>
+
+    <div id="sessionsList" class="sessions-list">
+      <p class="muted">Loading sessions…</p>
+    </div>
+  </div> -->
+
+  <!-- CHANGE PASSWORD -->
+  <div class="section">
+  <h2>Change Password</h2>
+
+  <div class="password-grid">
+
+    <!-- FORM -->
+    <div class="password-card">
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" id="currentPass">
+      </div>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="newPass">
+      </div>
+
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input type="password" id="confirmPass">
+      </div>
+
+      <button id="updateBtn" class="btn-danger">
+        Update Password
+      </button>
+
+      <p id="passMsg" class="form-message"></p>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="password-rules">
+      <h4>Password Requirements</h4>
+      <ul>
+        <li>Minimum <b>8 characters</b></li>
+        <li>At least <b>1 uppercase</b> letter</li>
+        <li>At least <b>1 lowercase</b> letter</li>
+        <li>At least <b>1 number</b></li>
+        <li>At least <b>1 symbol</b> (@ # $ %)</li>
+        <li>Do not reuse old passwords</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+</div>
+
+<script src="settings.js"></script>
+</body>
+</html>

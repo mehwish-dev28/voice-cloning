@@ -1,0 +1,161 @@
+body {
+  background: radial-gradient(circle at top, #0b0b0f, #000);
+  font-family: Inter, system-ui, sans-serif;
+  color: #fff;
+}
+
+.history-page {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.header h1 {
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+
+.header p {
+  color: #aaa;
+}
+
+.history-list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-info {
+  max-width: 65%;
+}
+
+.history-info h4 {
+  margin: 0 0 6px;
+}
+
+.history-info p {
+  color: #aaa;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-meta {
+  font-size: 13px;
+  color: #777;
+}
+
+audio {
+  width: 260px;
+}
+
+.empty {
+  text-align: center;
+  color: #777;
+  margin-top: 100px;
+}
+
+/* =========================
+   VOICE HISTORY RESPONSIVE
+========================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .history-page {
+    margin: 40px 20px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .history-info {
+    max-width: 60%;
+  }
+
+  audio {
+    width: 220px;
+  }
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .history-page {
+    margin: 20px 14px;
+    padding: 0;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  /* Stack card content */
+  .history-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .history-info {
+    max-width: 100%;
+  }
+
+  .history-info p {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    font-size: 13px;
+  }
+
+  .history-meta {
+    font-size: 12px;
+  }
+
+  audio {
+    width: 100%;
+  }
+
+  .empty {
+    margin-top: 60px;
+    font-size: 14px;
+  }
+}
+.history-card {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.history-card:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+
+/* Very small phones */
+@media (max-width: 400px) {
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .history-card {
+    padding: 16px;
+  }
+
+  audio {
+    height: 36px;
+  }
+}

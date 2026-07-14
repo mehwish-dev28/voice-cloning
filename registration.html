@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGV Labs | Realistic Voice Cloning & Text to Speech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="registration.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<!-- Bootstrap Icons -->
+  <link rel="icon" href="favicon.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    
+<div class="auth-box">
+<div class="glass-panel">
+
+<!-- HEADER -->
+<div class="text-center mb-4">
+    <h3 class="fw-bold">HGV <small>LABS</small></h3>
+    <p id="titleText">Create Account</p>
+</div>
+
+<!-- REGISTER -->
+<form id="registerForm">
+    <input type="text" id="regName" class="form-control mb-3" placeholder="Full Name" required>
+
+
+    <input type="email" id="regEmail" class="form-control mb-2" placeholder="Email (example@gmail.com)" required>
+    <small id="emailMsg" class="d-block mb-3"></small>
+
+    <div class="position-relative mb-2">
+        <input type="password" id="regPass" class="form-control" placeholder="Password" required>
+        <i class="bi bi-eye eye-toggle" onclick="togglePass('regPass',this)"></i>
+    </div>
+
+    <div class="strength mb-3">
+        <span id="strengthBar"></span>
+    </div>
+
+    <div class="position-relative mb-3">
+        <input type="password" id="regConfirm" class="form-control" placeholder="Confirm Password" required>
+        <i class="bi bi-eye eye-toggle" onclick="togglePass('regConfirm',this)"></i>
+        <small id="matchMsg"></small>
+    </div>
+
+    <div class="d-grid mb-3">
+        <button class="btn btn-main">Register</button>
+    </div>
+
+    <div class="text-center">
+        Already have an account?
+        <span class="switch-link" onclick="switchForm()">Login</span>
+    </div>
+</form>
+
+<!-- LOGIN -->
+<form id="loginForm" class="hidden">
+    <input type="email" class="form-control mb-3" placeholder="Email" required>
+
+    <div class="position-relative mb-3">
+        <input type="password" id="loginPass" class="form-control" placeholder="Password" required>
+        <i class="bi bi-eye eye-toggle" onclick="togglePass('loginPass',this)"></i>
+    </div>
+
+    <div class="d-grid mb-3">
+        <button class="btn btn-main">Login</button>
+    </div>
+
+    <div class="text-center">
+        Don’t have an account?
+        <span class="switch-link" onclick="switchForm()">Register</span>
+    </div>
+</form>
+
+<!-- SUCCESS -->
+<div id="successBox" class="success-screen hidden">
+    <i class="bi bi-check-circle-fill success-icon"></i>
+    <h4 class="mt-3">Success!</h4>
+    <p>Your action was completed successfully.</p>
+</div>
+
+</div>
+</div>
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = regName.value.trim();
+    const email = regEmail.value.trim();
+    const pass = regPass.value;
+    const confirm = regConfirm.value;
+
+    if(pass !== confirm){
+        matchMsg.style.color = "red";
+        matchMsg.innerText = "Passwords do not match";
+        return;
+    }
+
+    fetch("api/register.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body:
+          `name=${encodeURIComponent(name)}` +
+          `&email=${encodeURIComponent(email)}` +
+          `&password=${encodeURIComponent(pass)}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            registerForm.classList.add("hidden");
+            successBox.classList.remove("hidden");
+
+            setTimeout(()=>{
+                switchForm(); // go to login
+                successBox.classList.add("hidden");
+            },1500);
+        } else {
+            alert(data.error);
+        }
+    })
+    .catch(()=>{
+        alert("Server error");
+    });
+});
+</script>
+
+<script>
+/* Toggle password */
+function togglePass(id, icon){
+    const f=document.getElementById(id);
+    f.type=f.type==="password"?"text":"password";
+    icon.classList.toggle("bi-eye");
+    icon.classList.toggle("bi-eye-slash");
+}
+
+/* Switch forms */
+function switchForm(){
+    registerForm.classList.toggle("hidden");
+    loginForm.classList.toggle("hidden");
+    titleText.innerText =
+        registerForm.classList.contains("hidden") ? "Welcome Back" : "Create Account";
+}
+
+/* Email validation */
+regEmail.addEventListener("input",()=>{
+    const email=regEmail.value;
+    const regex=/^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    emailMsg.style.color = regex.test(email) ? "lime" : "red";
+    emailMsg.innerText = regex.test(email)
+        ? "Valid Gmail address"
+        : "Enter a valid Gmail address";
+});
+
+/* Password strength */
+regPass.addEventListener("input",()=>{
+    let s=0,v=regPass.value;
+    if(v.length>=8)s+=25;
+    if(/[A-Z]/.test(v))s+=25;
+    if(/[0-9]/.test(v))s+=25;
+    if(/[^A-Za-z0-9]/.test(v))s+=25;
+    strengthBar.style.width=s+"%";
+    strengthBar.style.background=s<50?"red":s<75?"orange":"lime";
+});
+
+/* Match */
+regConfirm.addEventListener("input",()=>{
+    matchMsg.style.color =
+        regConfirm.value===regPass.value?"lime":"red";
+    matchMsg.innerText =
+        regConfirm.value===regPass.value?"Passwords match":"Passwords do not match";
+});
+
+
+</script>
+
+    <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
